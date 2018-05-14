@@ -7,7 +7,7 @@
 1. Overview
 2. System Overview
 3. Workout
-⋅1. Modal
+⋅⋅1. Ordered sub-list
 ⋅2. View
 ⋅3. Controller
 
