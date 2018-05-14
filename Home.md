@@ -166,9 +166,100 @@ In WO_PhoneNumber.java we start by extending
 		}
 	}
 ```
+This is a phone number activity where the user types in phone numbers as quickly and accurately as possible.  
 
 We start by assigning the view we passed through the constructor. In order to abstract the call, we pass an array of views through the constructor. We need to know the order we pass things through so we assign it appropriately. 
  
+```java
+@Override
+	public boolean TouchIn(float x, float y, MotionEvent me) {
+		for (Button button : buttons) {
+			if (x >= button.getLeft() && x < button.getRight()) {
+				if (y > button.getTop() && y < button.getBottom()) {
+					return true;
+				}
+			}
+		}
+
+		return false;
+	}
+```
+One method we need to complete is TouchIn, whenever we have a touch workout we a responsible for saying whether a touch is good or bad. Good - it occoured at a time appropriate to the workout and it hit the appropriate view. Bad - you touched at the wrong time or you touched a view that was not valid to click.
+
+```java
+	@Override
+	public void Update() {
+		super.Update();
+		if (inCooldown) {
+			if (Math.abs(coolDown - System.currentTimeMillis()) > delayTime) {
+				inCooldown = false;
+				newLevel();
+			} else {
+				whatToType.setText("Cool Down");
+				whatTyped.setText("" + (((delayTime - (Math.abs(coolDown - System.currentTimeMillis()))) / 1000) + 1));
+			}
+		}
+	}
+```
+Update is hooked up to a clock that is called every 55ms, when this is called we check to see if we are in a cool down.
+Cool down - after typing in number wait 5 seconds
+If not in a cooldown, we dont need to update any specific views so we do nohting.
+```java
+	public void phoneNumberButton(Button b) {
+		if (!inCooldown && canTouch) {
+			String numS = b.getText().toString();
+			int number = Integer.valueOf((numS));
+			for (int i = 0; i < phoneNumberProg.length; i++) {
+				if (phoneNumberProg[i] == false) {
+					if (phoneNumber[i] == number) {
+						phoneNumberProg[i] = true;
+						quickChange(b, Color.GREEN);
+						//sfxPlayer.loadAndPlay(R.raw.beep);
+						whatTyped.setText(whatTyped.getText().toString() + numS);
+						if (i == 9) {
+							completed++;
+							endRepTrigger.endRep();
+							if (completed == reps) {
+								workoutComplete = true;
+							} else {
+								coolDown();
+							}
+						}
+						break;
+					} else {
+						quickChange(b, Color.RED);
+						incorrect++;
+						break;
+					}
+				}
+			}
+		}
+	}
+```
+When a button is set up we do this click listener above.  We check if the number typed is the next one required. If its correct we show a green blink, then we check if all the numbers were clicked (the phone number is complete).  If they are done typing, we need to know if they finished how many reps they set. If the workouts complete we need to call:
+```java
+endRepTrigger.endRep();							
+```
+We want to check the length of a rep so call the above, we call this upon finishing a phone number. 
+
+```java
+workoutComplete = true;						
+```
+If the user finishes the workout we only have to set workoutComplete to true and the workout ends. 
+
+```java
+private void coolDown() {
+		inCooldown = true;
+		coolDown = System.currentTimeMillis();
+		speechTrigger.speak("phone number complete, starting rep " + (completed + 1) + ". ");
+	}
+```
+
+```java
+```
+
+```java
+```
 * ___Horizontal Bowl___
 ### _View_
 ```java
