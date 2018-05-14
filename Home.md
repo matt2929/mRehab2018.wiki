@@ -141,6 +141,35 @@ public abstract class WorkoutAbstract {
 
 }
 ```
+
+If we want to make a new workout we either extend SensorWorkoutAbstract or TouchWorkoutAbstract I'll deconstruct to workout definitions below. the first is:
+* ___Phone Number___
+
+In WO_PhoneNumber.java we start by extending 
+
+```java
+	public WO_PhoneNumber(String Name, Integer reps, ArrayList<View> views, EndRepTrigger endRepTrigger, SpeechTrigger speechTrigger, SFXPlayer sfxPlayer, OutputWorkoutData outputWorkoutData, OutputWorkoutStrings outputWorkoutStrings) {
+		super.TouchWorkout(Name, reps, views, endRepTrigger, speechTrigger, sfxPlayer, outputWorkoutData, outputWorkoutStrings);
+		for (int i = 2; i < views.size(); i++) {
+			buttons.add((Button) views.get(i));
+		}
+		whatToType = (TextView) views.get(0);
+		whatTyped = (TextView) views.get(1);
+		newLevel();
+		for (Button b : buttons) {
+			b.setOnClickListener(new View.OnClickListener() {
+				@Override
+				public void onClick(View view) {
+					phoneNumberButton((Button) view);
+				}
+			});
+		}
+	}
+```
+
+We start by assigning the view we passed through the constructor. In order to abstract the call, we pass an array of views through the constructor. We need to know the order we pass things through so we assign it appropriately. 
+ 
+* ___Horizontal Bowl___
 ### _View_
 ```java
 ```
