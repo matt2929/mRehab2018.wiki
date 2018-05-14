@@ -255,15 +255,53 @@ private void coolDown() {
 	}
 ```
 
-```java
-```
-
-```java
-```
 * ___Horizontal Bowl___
-### _View_
 ```java
+	@Override
+	public void SensorDataIn(float[] data) {
+		super.SensorDataIn(data);
+		int sensorChoice = 1;
+		if (Name.contains("Bowl")) {
+			sensorChoice = 0;
+		}
+		if (WorkoutInProgress) {
+			if (savingJerk) {
+				jerkScoreCalculation.AccelerationIn(data);
+			}
+			if (AverageDataValue[sensorChoice] > thresehold) {
+				if (savingJerk == false) {
+					savingJerk = true;
+				}
+				moving = true;
+				belowThresholdCount = 0;
+			}
+			if (AverageDataValue[sensorChoice] < thresehold) {
+				belowThresholdCount++;
+				if (belowThresholdCount > belowThresholdMax) {
+					if (moving == true) {
+						savingJerk = false;
+						jerkScoreCalculation.CalculateJerkSingle(5);
+						pickUpCount++;
+						outputStrings(new String[]{"" + pickUpCount});
+						endRepTrigger.endRep();
+						speechTrigger.speak("" + pickUpCount);
+						if (pickUpCount / reps == .5) {
+							speechTrigger.speak(".Half Way");
+
+						}
+						if (pickUpCount == reps) {
+							workoutComplete = true;
+						}
+					}
+					moving = false;
+				}
+			}
+		}
+	}
 ```
+### _View_
+
+
 ### _Controller_
 ```java
 ```
