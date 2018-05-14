@@ -299,6 +299,15 @@ private void coolDown() {
 		}
 	}
 ```
+First we set the sensor choice to 1; X axis = 0, Y axis = 1, Z axis = 2. 
+This means all of our pick ups are measured using the y-axis. However, if the name of the workout contains bowl we need to use the x-axis as the phone is rotated 90º.
+
+We need to save sensor data in order calculate the jerk score. However, since we have a period of time where the Text-2-Speech needs to give directions we cannot record data then. Thats why we have savingJerk boolean it is used as an access to save acceleration data. 
+
+After saving jerk data we have our code to check if the user has picked up the cup. 
+* If the acceleration breaks some threshehold then we consider the object moving
+* Once the threshold falls below the threshold again we begin a count. 
+*once the count hits below 
 ### _View_
 
 
