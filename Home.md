@@ -6,10 +6,15 @@
 
 1. Overview
 2. System Overview
-3. Workout
-3a. Ordered sub-list
-3b. View
-3c. Controller
+3. Applicaiton Flow 
+4. Workout
+
+   1. Ordered sub-list
+   2. View
+   3. Controller
+
+
+![GitHub Logo](https://github.com/matt2929/StrokeAppDec2017/blob/master/app/src/main/res/drawable/workoutOverview.png)
 
 ```java
 System.out.println("exit!");
