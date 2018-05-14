@@ -39,6 +39,31 @@ After Signing in the user must either select a workout or the can view their his
 ##### Select Workout
 In order to select a workout, the user must select a workout name from the scrolling list, select the hand they will be using and then they are able to begin. The actions will only be able to be performed in the order stated prior as hand selection will not show up until a workout is selected and start won't be clickable until a hand is selected. 
 
+The list is created with App/java/com.example.matt2929.strokeappdec2017/SaveAndLoadData/WorkoutSelectAdapter.java
+```java
+	@Override
+	public View getView(int position, View convertView, ViewGroup parent) {
+		WorkoutSelectData workoutSelectData = getItem(position);
+		if (convertView == null) {
+			convertView = LayoutInflater.from(getContext()).inflate(R.layout.row_item, parent, false);
+		}
+		convertView.setMinimumHeight(minHeight);
+		convertView.setPadding(0, padding, 0, padding);
+		TextView activityName = convertView.findViewById(R.id.rowItemActivityName);
+		TextView activityCount = convertView.findViewById(R.id.rowItemActivityComplete);
+		ImageView imageView = convertView.findViewById(R.id.iconView);
+		imageView.setImageResource(workoutSelectData.getResID());
+		activityName.setText(workoutSelectData.getWorkoutName());
+		activityName.setTextColor(Color.BLACK);
+		activityName.setBackgroundColor(workoutSelectData.getColor());
+		activityCount.setTextColor(Color.BLACK);
+		activityCount.setText("" + workoutSelectData.getActivityCount());
+		activityCount.setTextSize(textSize);
+		activityName.setTextSize(textSize);
+		activityName.setShadowLayer(5, 5, 5, Color.LTGRAY);
+		return convertView;
+	}
+```
 In addition, on the workout selection screen we take track of the number of repetitions completed in the last 24 hours (full version) or how many reps were accomplished out of 3 (baseline & final versions).
 
 //IMAGE: workout selection page
@@ -54,7 +79,67 @@ I will in the next section describe the workout phase in detail. After a workout
 ## __Workout__ 
 ![Workout Flow](https://github.com/matt2929/StrokeAppDec2017/blob/master/app/src/main/res/drawable/workoutOverview.png)
 ### _Model_
+A workout is setup in java/workouts/WorkoutAbstract.java
+
 ```java
+public abstract class WorkoutAbstract {
+	boolean workoutComplete = false;
+	Long lastActivity = System.currentTimeMillis();
+	WorkoutScore workoutScore;
+	float[] outputData;
+	String[] outputStrings;
+	boolean WorkoutInProgress = false;
+	SpeechTrigger speechTrigger;
+	OutputWorkoutData outputWorkoutData;
+	OutputWorkoutStrings outputWorkoutStrings;
+	SFXPlayer sfxPlayer;
+	float[] dataLast = null;
+	AverageValue[] AverageValues;
+	float[] AverageDataValue;
+	Integer reps = 10;
+	String Name = "";
+	EndRepTrigger endRepTrigger;
+
+	public void Workout(String Name, Integer reps, SpeechTrigger speechTrigger, EndRepTrigger endRepTrigger, SFXPlayer sfxPlayer, OutputWorkoutData outputWorkoutData, OutputWorkoutStrings outputWorkoutStrings) {
+		this.Name = Name;
+		this.reps = reps;
+		this.speechTrigger = speechTrigger;
+		this.outputWorkoutData = outputWorkoutData;
+		this.outputWorkoutStrings = outputWorkoutStrings;
+		this.sfxPlayer = sfxPlayer;
+		this.endRepTrigger = endRepTrigger;
+	}
+
+	public void StartWorkout() {
+		WorkoutInProgress = true;
+		lastActivity = System.currentTimeMillis();
+	}
+
+	public boolean isWorkoutComplete() {
+		return workoutComplete;
+	}
+
+	public WorkoutScore getScore() {
+		return new WorkoutScore("Null", -1);
+	}
+
+	public void outputData(float[] f) {
+		outputWorkoutData.getData(f);
+	}
+
+	public void outputStrings(String[] s) {
+		outputWorkoutStrings.getStrings(s);
+	}
+
+	public String getName() {
+		return Name;
+	}
+
+	public Integer getReps() {
+		return reps;
+	}
+
+}
 ```
 ### _View_
 ```java
