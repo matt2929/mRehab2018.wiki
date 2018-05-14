@@ -7,9 +7,9 @@
 1. Overview
 2. System Overview
 3. Workout
-⋅⋅1. Ordered sub-list
-⋅2. View
-⋅3. Controller
+3a. Ordered sub-list
+3b. View
+3c. Controller
 
 ```java
 System.out.println("exit!");
