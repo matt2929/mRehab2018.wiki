@@ -2,7 +2,7 @@
 ### Author: Matthew Stafford
 ### Date: May 14, 2018
 
-## ____ Outline
+## _Outline_
 
 ```java
 System.out.println("exit!");
