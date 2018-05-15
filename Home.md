@@ -304,12 +304,12 @@ private void coolDown() {
 	}
 ```
 First we set the sensor choice to 1; X axis = 0, Y axis = 1, Z axis = 2. 
-This means all of our pick ups are measured using the y-axis. However, if the name of the workout contains bowl we need to use the x-axis as the phone is rotated 90º.
+This means all of our pickups are measured using the y-axis. However, if the name of the workout contains bowl we need to use the x-axis as the phone is rotated 90º.
 
-We need to save sensor data in order calculate the jerk score. However, since we have a period of time where the Text-2-Speech needs to give directions we cannot record data then. Thats why we have savingJerk boolean it is used as an access to save acceleration data. 
+We need to save sensor data in order calculate the jerk score. However, since we have a period of time where the Text-2-Speech needs to give directions we cannot record data then. That's why we have savingJerk boolean it is used as an access to save acceleration data. 
 
 After saving jerk data we have our code to check if the user has picked up the cup. 
-* If the acceleration breaks some threshehold then we consider the object moving
+* If the acceleration breaks some threshold then we consider the object moving
 * Once the threshold falls below the threshold again we begin a count. 
 *once the count hits below 
 ### _View_
@@ -349,13 +349,13 @@ public abstract class WorkoutViewAbstract extends RelativeLayout {
 ```
 ### Transmiting values to view
 
-DataIn - is a fuction that is a method of passing floats to the view. I use it to passs touch value through, for example x and y coordinate. 
+DataIn - is a function that is a method of passing floats to the view. I use it to pass touch value through, for example, x and y coordinate. 
 
 stringIn - is a function that is a method of passing strings to the view. I use this to make phone number appear on the screen. 
 
 
 ### _Controller_
-The controller is the largest and most complex piece of code. It ensures the workout starts, it handles that text-to-speech is delivered, it declares the appropriate views & models, transmits data from model to view, saves data upon completion.
+The controller is the largest and most complex piece of code. It ensures the workout starts, it handles that text-to-speech is delivered, it declares the appropriate views & models, transmits data from the model to view, saves data upon completion.
 
 These are managed by SensorWorkoutRunner.java and TouchWorkoutRunner.java
 
@@ -369,10 +369,34 @@ Saving data in CSV form is done by SaveTouchAndSensor
 
 ## __Cloud Storage__ 
 ![cloud](https://github.com/matt2929/rehab_pics/blob/master/pics/saving_workout.png)
+for cloud storage, we used AWS S3 I explain how to use this in this repo :TODO: link aws s3 repo.
+🍔 
 ## __Workout Analysis__ 
+To analyze the workout upon the completion of a rep we measure either the Jerk Score or Zero Crossing or Touch correct hits count. 
+
+Jerk Score is analyzed in utilities/JerkScoreCalculation.java
+and ZeroCrossCalculation.java
+
+Touch accuracy is done in the workout by phone a quick touch.
 ![Workout Flow](https://github.com/matt2929/mRehab2018/blob/master/app/src/main/res/drawable/cloudStoragePicture.png)
 ## __Different Branches__ 
+We have three 5 branches 
+Full version - all workouts
+Baseline - 3 workouts with limits put on the number of workouts that can be done in a week
+Final Version - A copy of baseline with a different naming convention this is done after full version to compare with baseline. 
+High Visibility - This version has much larger text and is for an elderly woman with poor eyesight. 
 ## __Quick Fix__ 
+
+If the data is not appearing on the cloud...
+The data is also in the Downloads folder there are two folders rehabrevamped and rehaballworkouts this contains the CSV and JSON files respectively.
+***NOTE*** YOU WON'T SEE THE FILES UNTIL THE PHONE IS RESTARTED. 
+
+Sounds are not playing and the app is not finishing...
+The app needs to be closed and reopened and in addition if this does not work restart the phone completely.  
+
+
+
+
 ## __Known Issues__ 
 
 
