@@ -319,6 +319,9 @@ After saving jerk data we have our code to check if the user has picked up the c
 ## __Workout Analysis__ 
 
 ![Workout Flow](https://github.com/matt2929/mRehab2018/blob/master/app/src/main/res/drawable/cloudStoragePicture.png)
+
+![Workout Flow](https://github.com/matt2929/mRehab2018/blob/master/app/src/main/res/drawable/cloudStoragePicture.png)
+
 ## __Different Branches__ 
 ## __Quick Fix__ 
 ## __Known Issues__ 
