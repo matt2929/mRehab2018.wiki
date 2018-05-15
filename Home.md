@@ -320,8 +320,15 @@ After saving jerk data we have our code to check if the user has picked up the c
 
 ![Workout Flow](https://github.com/matt2929/mRehab2018/blob/master/app/src/main/res/drawable/cloudStoragePicture.png)
 
-![Workout Flow](https://github.com/matt2929/mRehab2018/blob/master/app/src/main/res/drawable/cloudStoragePicture.png)
+![a](https://github.com/matt2929/rehab_pics/blob/master/pics/graph.png)
 
+![aa](https://github.com/matt2929/rehab_pics/blob/master/pics/post_workout.png)
+
+![aaa](https://github.com/matt2929/rehab_pics/blob/master/pics/pre-workout.png)
+
+![aaaa](https://github.com/matt2929/rehab_pics/blob/master/pics/saving_workout.png)
+
+![aaaaa](https://github.com/matt2929/rehab_pics/blob/master/pics/workout_selection.png)
 ## __Different Branches__ 
 ## __Quick Fix__ 
 ## __Known Issues__ 
