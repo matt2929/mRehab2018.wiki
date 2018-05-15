@@ -380,19 +380,19 @@ and ZeroCrossCalculation.java
 Touch accuracy is done in the workout by phone a quick touch.
 ![Workout Flow](https://github.com/matt2929/mRehab2018/blob/master/app/src/main/res/drawable/cloudStoragePicture.png)
 ## __Different Branches__ 
-We have three 5 branches 
-Full version - all workouts
-Baseline - 3 workouts with limits put on the number of workouts that can be done in a week
-Final Version - A copy of baseline with a different naming convention this is done after full version to compare with baseline. 
-High Visibility - This version has much larger text and is for an elderly woman with poor eyesight. 
+* We have three 5 branches 
+* Full version - all workouts
+* Baseline - 3 workouts with limits put on the number of workouts that can be done in a week
+* Final Version - A copy of baseline with a different naming convention this is done after full version to compare with baseline. 
+* High Visibility - This version has much larger text and is for an elderly woman with poor eyesight. 
 ## __Quick Fix__ 
 
-If the data is not appearing on the cloud...
-The data is also in the Downloads folder there are two folders rehabrevamped and rehaballworkouts this contains the CSV and JSON files respectively.
+* If the data is not appearing on the cloud...
+* The data is also in the Downloads folder there are two folders rehabrevamped and rehaballworkouts this contains the CSV and JSON files respectively.
 ***NOTE*** YOU WON'T SEE THE FILES UNTIL THE PHONE IS RESTARTED. 
 
-Sounds are not playing and the app is not finishing...
-The app needs to be closed and reopened and in addition if this does not work restart the phone completely.  
+* Sounds are not playing and the app is not finishing...
+* The app needs to be closed and reopened and in addition if this does not work restart the phone completely.  
 
 
 
