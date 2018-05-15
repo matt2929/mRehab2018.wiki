@@ -66,16 +66,20 @@ The list is created with App/java/com.example.matt2929.strokeappdec2017/SaveAndL
 ```
 In addition, on the workout selection screen we take track of the number of repetitions completed in the last 24 hours (full version) or how many reps were accomplished out of 3 (baseline & final versions).
 
-//IMAGE: workout selection page
-//IMAGE: start screen
+![aaaaa](https://github.com/matt2929/rehab_pics/blob/master/pics/workout_selection.png)
+
+![aaa](https://github.com/matt2929/rehab_pics/blob/master/pics/pre-workout.png)
+
 ##### History
-//IMAGE: history page
+![a](https://github.com/matt2929/rehab_pics/blob/master/pics/graph.png)
+
 We provide the users with the opportunity to view their history, this is given to them via a line graph that will show their repetitions completed, speed completed, and accuracy over time. 
 
 The user can specify which hand they want to view, what quantitative measurement they want to sort by and which workout they want to view. 
 ##### Post Workout
 I will in the next section describe the workout phase in detail. After a workout completes, the user is how they did in terms of accuracy/smoothness, length of time, and a number of repetitions in comparison to last time. This lets users compare their workout to the last. If one of these components is as good or better then last time the icon will flash green and a Ta-Da sound effect will play. 
-//IMAGE: post workout image
+![aa](https://github.com/matt2929/rehab_pics/blob/master/pics/post_workout.png)
+
 ## __Workout__ 
 ![Workout Flow](https://github.com/matt2929/StrokeAppDec2017/blob/master/app/src/main/res/drawable/workoutOverview.png)
 ### _Model_
@@ -310,25 +314,63 @@ After saving jerk data we have our code to check if the user has picked up the c
 *once the count hits below 
 ### _View_
 
+This is the view abstraction we use to draw custom views we
+```java
+public abstract class WorkoutViewAbstract extends RelativeLayout {
+    float[] data = null;
+    String[] strings = null;
+
+    public WorkoutViewAbstract(Context context) {
+        super(context);
+    }
+
+    public WorkoutViewAbstract(Context context, @Nullable AttributeSet attrs) {
+        super(context, attrs);
+    }
+
+    public WorkoutViewAbstract(Context context, @Nullable AttributeSet attrs, int defStyleAttr) {
+        super(context, attrs, defStyleAttr);
+    }
+
+    public WorkoutViewAbstract(Context context, @Nullable AttributeSet attrs, int defStyleAttr, int defStyleRes) {
+        super(context, attrs, defStyleAttr, defStyleRes);
+    }
+
+
+    public void dataIn(float[] f) {
+        data = f;
+    }
+
+    public void stringIn(String[] s) {
+        strings = s;
+    }
+
+}
+```
+### Transmiting values to view
+
+DataIn - is a fuction that is a method of passing floats to the view. I use it to passs touch value through, for example x and y coordinate. 
+
+stringIn - is a function that is a method of passing strings to the view. I use this to make phone number appear on the screen. 
+
 
 ### _Controller_
+The controller is the largest and most complex piece of code. It ensures the workout starts, it handles that text-to-speech is delivered, it declares the appropriate views & models, transmits data from model to view, saves data upon completion.
+
+These are managed by SensorWorkoutRunner.java and TouchWorkoutRunner.java
+
+
 ```java
 ```
 ## __Saving Data__
+Saving data in JSON form is done by SaveWorkoutJSON
+
+Saving data in CSV form is done by SaveTouchAndSensor
+
 ## __Cloud Storage__ 
+![cloud](https://github.com/matt2929/rehab_pics/blob/master/pics/saving_workout.png)
 ## __Workout Analysis__ 
-
 ![Workout Flow](https://github.com/matt2929/mRehab2018/blob/master/app/src/main/res/drawable/cloudStoragePicture.png)
-
-![a](https://github.com/matt2929/rehab_pics/blob/master/pics/graph.png)
-
-![aa](https://github.com/matt2929/rehab_pics/blob/master/pics/post_workout.png)
-
-![aaa](https://github.com/matt2929/rehab_pics/blob/master/pics/pre-workout.png)
-
-![aaaa](https://github.com/matt2929/rehab_pics/blob/master/pics/saving_workout.png)
-
-![aaaaa](https://github.com/matt2929/rehab_pics/blob/master/pics/workout_selection.png)
 ## __Different Branches__ 
 ## __Quick Fix__ 
 ## __Known Issues__ 
