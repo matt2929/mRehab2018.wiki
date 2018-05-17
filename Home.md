@@ -369,37 +369,49 @@ Saving data in CSV form is done by SaveTouchAndSensor
 
 ## __Cloud Storage__ 
 ![cloud](https://github.com/matt2929/rehab_pics/blob/master/pics/saving_workout.png)
+
+
 for cloud storage, we used AWS S3 I explain how to use this in this repo :TODO: link aws s3 repo.
 🍔 
 ## __Workout Analysis__ 
 To analyze the workout upon the completion of a rep we measure either the Jerk Score or Zero Crossing or Touch correct hits count. 
 
 Jerk Score is analyzed in utilities/JerkScoreCalculation.java
-and ZeroCrossCalculation.java
+
+[https://github.com/matt2929/mRehab2018/blob/master/app/src/main/java/com/example/matt2929/strokeappdec2017/Utilities/JerkScoreCalculation.java](Jerk Score Algorithm)
 
 Touch accuracy is done in the workout by phone a quick touch.
 ![Workout Flow](https://github.com/matt2929/mRehab2018/blob/master/app/src/main/res/drawable/cloudStoragePicture.png)
 ## __Different Branches__ 
-* We have three 5 branches 
+* We have three 6 branches 
 * Full version - all workouts
 * Baseline - 3 workouts with limits put on the number of workouts that can be done in a week
 * Final Version - A copy of baseline with a different naming convention this is done after full version to compare with baseline. 
-* High Visibility - This version has much larger text and is for an elderly woman with poor eyesight. 
+* High Visibility - There is 3 high visibilities; one full version, baseline, and final. Use this for subjects with poor eyesight. 
 ## __Quick Fix__ 
 
-* If the data is not appearing on the cloud...
+* __If the data is not appearing on the cloud...__
 * The data is also in the Downloads folder there are two folders rehabrevamped and rehaballworkouts this contains the CSV and JSON files respectively.
+
 ***NOTE*** YOU WON'T SEE THE FILES UNTIL THE PHONE IS RESTARTED. 
 
 * Sounds are not playing and the app is not finishing...
 * The app needs to be closed and reopened and in addition if this does not work restart the phone completely.  
 
+* __If you want to sign out a user...__
 
+* Go to screen with all applications on the phone (main page bottom button to get there). Locate 'mRehab application' its is a purple circle with white 'M'. Hold your finer on the logo, the icon will shake and the top of the screen will show 'App Info'. Drag the icon into 'App Info', locate the button that says 'clear data' and the one that says 'clear cache'. Click both and the user is deleted. This wont delete locally saved files for workout, they can still be recovered with the above instructions.  
 
 
 ## __Known Issues__ 
 
+1. Playing SFX too close to each other will cause speech to crash and the app is unable to finish. This is apparent in phone number mostly, therefore it was removed and replaced with color blinking. 
 
+2. No way to recover data not uploaded to the cloud, therefore it needs to be pulled of the phone (see quick fix above 'the data is not uploading to the cloud').
+
+3. Having no data saved causes history page to crash
+
+4. no way to delete a user must delete app data
 
 
 
